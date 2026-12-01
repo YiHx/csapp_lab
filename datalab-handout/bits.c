@@ -232,9 +232,13 @@ int conditional(int x, int y, int z) {
  *   Rating: 3
  */
 int isLessOrEqual(int x, int y) {
-  int curr = y + (~x+1);
-  int check = curr & (1<<31);
-  return !check;
+  int sx = (x >> 31) & 1;          
+  int sy = (y >> 31) & 1;          
+  int diffSign = sx & (!sy);        
+  int sameSign = !(sx ^ sy);       
+  int curr = y + (~x + 1);          
+  int notNeg = !(curr >> 31);
+  return diffSign | (sameSign & notNeg);
 }
 //4
 /* 
