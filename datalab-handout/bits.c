@@ -39,7 +39,7 @@ INTEGER CODING RULES:
       ...
       varN = ExprN;
       return ExprR;
-  }
+  } 
 
   Each "Expr" is an expression using ONLY the following:
   1. Integer constants 0 through 255 (0xFF), inclusive. You are
@@ -143,7 +143,8 @@ NOTES:
  *   Rating: 1
  */
 int bitXor(int x, int y) {
-  return 2;
+    int x = ~x;
+    return x&y;
 }
 /* 
  * tmin - return minimum two's complement integer 
