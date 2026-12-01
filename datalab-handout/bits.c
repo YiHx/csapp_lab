@@ -155,7 +155,8 @@ int bitXor(int x, int y) {
  */
 int tmin(void) {
 
-  return 2;
+    int ans = (0x80)<<24;
+    return ans;
 
 }
 //2
