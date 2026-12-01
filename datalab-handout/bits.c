@@ -206,7 +206,10 @@ int negate(int x) {
  *   Rating: 3
  */
 int isAsciiDigit(int x) {
-  return 2;
+  int first = x>>4 ^ 0x3;
+  int second = (x & 0xf)+6;
+  int check_second = second & 1<<4;
+  return !(first | check_second);
 }
 /* 
  * conditional - same as x ? y : z 
