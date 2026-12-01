@@ -180,7 +180,10 @@ int isTmax(int x) {
  *   Rating: 2
  */
 int allOddBits(int x) {
-  return 2;
+  int mask = (0xAA << 8) | 0xAA;
+  mask = (mask << 16) | mask;
+  return !((x & mask) ^ mask);
+
 }
 /* 
  * negate - return -x 
