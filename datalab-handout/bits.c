@@ -332,7 +332,31 @@ unsigned floatScale2(unsigned uf) {
  *   Rating: 4
  */
 int floatFloat2Int(unsigned uf) {
-  return 2;
+  unsigned exp,frac;
+  unsigned s;
+  int e;
+  exp = (uf<<1) >> 24;
+  e = exp -127;   
+  if(e >=31){
+    return 0x80000000u;
+  }
+  
+  if(e <0){
+    return 0;
+  }
+ s = uf>>31;
+  frac = (uf << 9) >>9;
+  frac = frac | (1 << 23);
+  if(e<=23){
+    if(s)
+    return -(frac >> (23-e));
+  else return frac >> (23 -e);
+  }else {
+    if(s)
+    return -(frac << (e - 23));
+    else 
+    return frac << (e - 23);
+  }
 }
 /* 
  * floatPower2 - Return bit-level equivalent of the expression 2.0^x
