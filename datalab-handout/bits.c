@@ -267,7 +267,7 @@ int logicalNeg(int x) {
  *  Rating: 4
  */
 int howManyBits(int x) {
-    int b16, b8, b4, b2, b1, b0;
+  int b16, b8, b4, b2, b1, b0;
   x = x ^ (x >> 31);
 
   b16 = !!(x >> 16) << 4; 
@@ -289,7 +289,6 @@ int howManyBits(int x) {
   return b16 + b8 + b4 + b2 + b1 + b0 + 1; 
 }
 
-}
 //float
 /* 
  * floatScale2 - Return bit-level equivalent of expression 2*f for
@@ -303,7 +302,22 @@ int howManyBits(int x) {
  *   Rating: 4
  */
 unsigned floatScale2(unsigned uf) {
-  return 2;
+  unsigned exp,s,frac,ans;
+   exp  = (uf<<1) >> 24;
+  if(exp == 0xff){
+    return uf;
+  }
+   s = uf>>31;
+  frac = (uf<<9) >> 9;
+  if(exp == 0){
+    return (frac <<1)|(s<<31);
+  }
+  exp++;
+  if(exp == 0xff){
+    return (s <<31) | (0xff << 23);
+  }
+  ans = (s << 31) | frac | (exp << 23);
+  return ans;
 }
 /* 
  * floatFloat2Int - Return bit-level equivalent of expression (int) f
