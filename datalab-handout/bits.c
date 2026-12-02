@@ -250,7 +250,9 @@ int isLessOrEqual(int x, int y) {
  *   Rating: 4 
  */
 int logicalNeg(int x) {
-  return 2;
+  int curr = x | (~x+1);
+  curr = curr>>31;
+  return curr+1;  
 }
 /* howManyBits - return the minimum number of bits required to represent x in
  *             two's complement
